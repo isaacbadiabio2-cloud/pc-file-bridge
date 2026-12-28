@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PC File Bridge — Connectez · Envoyez · Partagez</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><text y='52' font-size='52'>⚡</text></svg>">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <div class="layout">
+    <!-- ===================== Barre latérale ===================== -->
+    <aside class="sidebar">
+      <div class="brand">
+        <svg class="brand__bolt" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>
+        </svg>
+        <div>
+          <strong>PC File Bridge</strong>
+          <small>Connectez · Envoyez · Partagez</small>
+        </div>
+      </div>
+
+      <nav class="nav" aria-label="Navigation principale">
+        <button class="nav__item is-active" type="button" data-view="home">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 3l9 8v10H3z"/></svg>
+          Accueil
+        </button>
+        <button class="nav__item" type="button" data-view="devices">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+          Appareils
+        </button>
+        <button class="nav__item" type="button" data-view="transfers">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h16M16 4l4 4-4 4M20 16H4M8 12l-4 4 4 4"/></svg>
+          Transferts <span id="nav-count" class="nav__badge">0</span>
+        </button>
+        <button class="nav__item" type="button" data-view="received">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          Fichiers reçus
+        </button>
+        <button class="nav__item" type="button" data-view="settings">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M4.9 4.9l2.1 2.1m10 10 2.1 2.1M19.1 4.9 17 7M7 17l-2.1 2.1"/></svg>
+          Paramètres
+        </button>
+        <button class="nav__item" type="button" data-view="about">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-8h.01"/></svg>
+          À propos
+        </button>
+      </nav>
+
+      <div class="status-box" id="sidebar-status">
+        <span class="status-dot" id="status-dot"></span>
+        <div>
+          <strong id="sidebar-status-text">Connexion…</strong>
+          <small id="sidebar-status-ip">Recherche du serveur</small>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ===================== Zone principale ===================== -->
+    <div class="main">
+      <header class="hero">
+        <svg class="hero__bolt" viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8z"/>
+        </svg>
+        <div class="hero__title">
+          <h1>PC File Bridge</h1>
+          <p>Connectez vos appareils en toute simplicité</p>
+        </div>
+        <span id="connection-pill" class="pill pill--warn">Connexion…</span>
+      </header>
+
+      <!-- ---------- VUE : ACCUEIL ---------- -->
+      <section class="view is-active" id="view-home">
+        <div class="home-grid">
+          <div class="home-left">
+            <h2 class="section-title">Choisissez un mode de connexion :</h2>
+
+            <div class="mode-grid">
+              <article class="mode-card is-selected" data-mode="wifi">
+                <svg class="mode-card__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M2 8.5a15 15 0 0 1 20 0M5 12a10 10 0 0 1 14 0M8.5 15.5a5 5 0 0 1 7 0"/><circle cx="12" cy="19" r="1"/>
+                </svg>
+                <h3>Wi‑Fi</h3>
+                <p>Réseau local</p>
+                <button class="btn btn--neon" type="button" data-connect="wifi">Se connecter</button>
+              </article>
+
+              <article class="mode-card" data-mode="usb">
+                <svg class="mode-card__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M12 3v13M9 6l3-3 3 3M8 11h8M10 15a3 3 0 0 0 4 0M12 20a2 2 0 1 0 0 .01"/>
+                </svg>
+                <h3>USB</h3>
+                <p>Partage par câble</p>
+                <button class="btn btn--neon" type="button" data-connect="usb">Se connecter</button>
+              </article>
+
+              <article class="mode-card" data-mode="bluetooth">
+                <svg class="mode-card__icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m7 7 10 10-5 4V3l5 4L7 17"/>
+                </svg>
+                <h3>Bluetooth</h3>
+                <p>Appairage (SPP)</p>
+                <button class="btn btn--neon" type="button" data-connect="bluetooth">Se connecter</button>
+              </article>
+            </div>
+
+            <p id="mode-hint" class="mode-hint" role="status"></p>
+            <p id="spp-status" class="mode-hint" role="status"></p>
+
+            <!-- Zone de glisser-déposer -->
+            <div id="dropzone" class="dropzone" tabindex="0" role="button"
+                 aria-label="Glisser des fichiers ici ou cliquer pour sélectionner">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 16V4m-4 4 4-4 4 4M4 16v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3"/>
+              </svg>
+              <p><strong>Glissez-déposez vos fichiers ici</strong></p>
+              <p class="hint">ou cliquez pour sélectionner · <span id="limit-hint">…</span></p>
+              <input id="file-input" type="file" multiple hidden>
+            </div>
+
+            <!-- Fichiers choisis en attente + bouton d'envoi explicite -->
+            <div id="staging" class="staging" hidden>
+              <div class="staging__head">
+                <strong>Fichiers sélectionnés (<span id="staging-count">0</span>)</strong>
+                <span id="staging-size" class="hint"></span>
+              </div>
+              <ul id="staging-list" class="staging-list"></ul>
+              <div class="row staging__actions">
+                <button id="btn-send" class="btn btn--neon btn--send" type="button">📤 Envoyer</button>
+                <button id="btn-clear-staging" class="btn btn--ghost" type="button">Vider</button>
+              </div>
+            </div>
+
+            <!-- Emplacement du panneau de transferts (déplacé selon l'onglet actif) -->
+            <div id="home-transfers-slot"></div>
+          </div>
+
+          <div class="home-right">
+            <!-- Code temporaire d'accès -->
+            <div class="panel access-panel">
+              <div class="access-panel__icon">⌛</div>
+              <h3>Code d'accès temporaire</h3>
+              <p class="access-code" id="access-code">—</p>
+              <p class="access-expiry" id="access-expiry">Valable 24 heures</p>
+              <p class="hint">Ce code protège les transferts et les fichiers reçus.<br>
+                Il expire automatiquement après 24 heures.</p>
+              <button id="btn-copy-code" class="btn btn--secondary" type="button">Copier le code</button>
+            </div>
+
+            <!-- Panneau PIN + capacités -->
+            <div class="panel">
+              <h3>Code d'accès &amp; état</h3>
+              <label class="label" for="pin-input">Code temporaire (affiché dans le terminal)</label>
+              <div class="row">
+                <input id="pin-input" type="text" inputmode="numeric" autocomplete="one-time-code"
+                       maxlength="12" placeholder="Code affiché dans le terminal">
+                <button id="btn-test" class="btn btn--neon" type="button">Valider</button>
+              </div>
+              <p id="test-result" class="status-line" role="status"></p>
+              <div id="capabilities" class="chips" aria-label="Fonctionnalités du navigateur"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- VUE : APPAREILS ---------- -->
+      <section class="view" id="view-devices">
+        <div class="panel__head">
+          <h2 class="section-title">Appareils &amp; liaison</h2>
+          <button id="btn-refresh-devices" class="btn btn--secondary" type="button">Actualiser</button>
+        </div>
+        <div class="info-grid">
+          <div class="panel">
+            <h3>Liaison détectée</h3>
+            <p><strong id="link-type">Analyse…</strong></p>
+            <p class="hint" id="link-hint"></p>
+            <div id="devices-capabilities" class="chips"></div>
+          </div>
+          <div class="panel">
+            <h3>Adresses de ce PC</h3>
+            <ul id="ip-list" class="simple-list"></ul>
+            <p class="hint">Ouvrez une de ces adresses sur le téléphone (même Wi‑Fi ou câble USB).</p>
+          </div>
+          <div class="panel">
+            <h3>Envois en cours sur le serveur</h3>
+            <ul id="active-sessions" class="simple-list"></ul>
+            <p id="active-sessions-empty" class="hint">Aucun envoi actif.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- VUE : TRANSFERTS ---------- -->
+      <section class="view" id="view-transfers">
+        <h2 class="section-title">Tous les transferts</h2>
+        <div id="transfers-view-slot"></div>
+      </section>
+
+      <!-- Le panneau de file d'attente est partagé entre Accueil et Transferts -->
+      <div id="transfers-panel" class="panel transfers-panel" hidden>
+        <div class="panel__head">
+          <h3>Transferts en cours</h3>
+          <button id="btn-clear-done" class="link" type="button">Effacer les terminés</button>
+        </div>
+        <ul id="queue" class="queue" aria-live="polite"></ul>
+        <p id="queue-empty" class="empty">Aucun transfert pour le moment.</p>
+      </div>
+
+      <!-- ---------- VUE : FICHIERS REÇUS ---------- -->
+      <section class="view" id="view-received">
+        <div class="panel__head">
+          <h2 class="section-title">Fichiers reçus sur le PC</h2>
+          <button id="btn-refresh-received" class="btn btn--secondary" type="button">Actualiser</button>
+        </div>
+        <div class="panel">
+          <ul id="received-list" class="received-list"></ul>
+          <p id="received-empty" class="empty">Aucun fichier reçu pour l'instant.</p>
+        </div>
+      </section>
+
+      <!-- ---------- VUE : PARAMÈTRES ---------- -->
+      <section class="view" id="view-settings">
+        <h2 class="section-title">Paramètres</h2>
+        <div class="info-grid">
+          <div class="panel">
+            <h3>Sécurité — changer le PIN</h3>
+            <p>Code actuel : <code id="settings-pin">—</code></p>
+            <label class="label" for="new-pin">Nouveau PIN (4 à 12 chiffres)</label>
+            <div class="row">
+              <input id="new-pin" type="text" inputmode="numeric" maxlength="12" placeholder="Ex. 246810">
+              <button id="btn-save-pin" class="btn btn--neon" type="button">Enregistrer</button>
+            </div>
+            <p id="settings-result" class="status-line" role="status"></p>
+            <p class="hint">Le code protège les envois et l'accès aux fichiers reçus pendant 24 heures.</p>
+          </div>
+          <div class="panel">
+            <h3>Limites &amp; entretien</h3>
+            <p>Taille maximale : <strong id="settings-limit">…</strong></p>
+            <p>Taille des morceaux : <strong id="settings-chunk">…</strong></p>
+            <p>Durée de vie d'un envoi interrompu : <strong id="settings-ttl">…</strong></p>
+            <div class="row" style="margin-top:12px">
+              <button id="btn-settings-test" class="btn btn--secondary" type="button">Tester la connexion</button>
+              <button id="btn-settings-cleanup" class="btn btn--danger" type="button">Nettoyer les envois expirés</button>
+            </div>
+            <p class="hint">Options au lancement : <code>--pin VOTRE_CODE</code>, <code>--port 8000</code>,
+               <code>--max-mb 500</code>, <code>--dir D:\Receptions</code>.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ---------- VUE : À PROPOS / AIDE ---------- -->
+      <section class="view" id="view-about">
+        <h2 class="section-title">À propos &amp; aide</h2>
+        <div class="info-grid">
+          <div class="panel help">
+            <h3>A. Par Wi‑Fi (le plus simple)</h3>
+            <ol>
+              <li>Lancez <code>python server.py</code> dans <code>file-bridge</code>.</li>
+              <li>Notez l'URL et le code temporaire affichés dans le terminal du PC.</li>
+              <li>Connectez le téléphone au <strong>même Wi‑Fi</strong> et ouvrez l'adresse.</li>
+            </ol>
+            <h3>B. Par câble USB</h3>
+            <ol>
+              <li>Branchez le téléphone au PC et activez « <strong>Partage de connexion USB</strong> » (Android).</li>
+              <li>Relancez le serveur pour voir la nouvelle IP (<code>192.168.42.x</code>).</li>
+              <li>Ou, avec <code>adb</code> : <code>adb reverse tcp:8000 tcp:8000</code> puis <code>http://localhost:8000</code>.</li>
+            </ol>
+            <h3>C. Par Bluetooth</h3>
+            <ol>
+              <li>Appairez le téléphone et le PC en profil <strong>port série (SPP)</strong>.</li>
+              <li>Sur PC (Chrome/Edge), cliquez sur « Se connecter » dans la carte Bluetooth et choisissez le port série.</li>
+              <li>Le format de trame est documenté dans <code>bluetooth-spp.js</code> ; un émetteur prêt à l'emploi est fourni dans <code>bt_sender.py</code> :
+                  <code>python bt_sender.py --list</code> puis <code>python bt_sender.py --port COM7 --file photo.jpg</code>.</li>
+              <li>Les navigateurs ne savent pas encore émettre des fichiers en Bluetooth : pour un partage simple, Quick Share / Nearby Share / KDE Connect restent plus pratiques.</li>
+            </ol>
+          </div>
+          <div class="panel help">
+            <h3>Comment ça marche ?</h3>
+            <p>Chaque fichier est découpé en morceaux de 512 Ko, envoyés un par un avec leur numéro.
+               Le serveur les assemble dans un fichier temporaire <code>.part</code>, vérifie
+               l'empreinte SHA‑256, puis renomme le fichier sans jamais écraser un fichier existant.</p>
+            <h3>Si ça coupe</h3>
+            <p>Utilisez <strong>Pause</strong> puis <strong>Reprendre</strong> : l'application demande
+               au serveur combien d'octets ont bien été reçus et continue exactement à cet endroit.</p>
+            <h3>Journal</h3>
+            <pre id="log" class="log" aria-live="polite"></pre>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bandeau de fonctionnalités (style maquette) -->
+      <div class="features" aria-label="Fonctionnalités">
+        <div class="feature"><span>⚡</span><div><strong>Transfert ultra-rapide</strong><small>(Wi‑Fi / USB)</small></div></div>
+        <div class="feature"><span>🛡</span><div><strong>Sécurité renforcée</strong><small>(code PIN)</small></div></div>
+        <div class="feature"><span>📁</span><div><strong>Gestion des fichiers</strong><small>et historique</small></div></div>
+        <div class="feature"><span>📱</span><div><strong>Compatible</strong><small>Windows &amp; Android</small></div></div>
+        <div class="feature"><span>☁️</span><div><strong>Sans cloud</strong><small>100 % local</small></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Fenêtre modale réutilisable pour les instructions de connexion -->
+  <div id="modal" class="modal" hidden>
+    <div class="modal__backdrop" data-close-modal></div>
+    <div class="modal__box" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal__head">
+        <h3 id="modal-title"></h3>
+        <button id="modal-close" class="icon-btn" type="button" aria-label="Fermer">✕</button>
+      </div>
+      <div id="modal-body" class="modal__body"></div>
+    </div>
+  </div>
+
+  <script src="bluetooth-spp.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>

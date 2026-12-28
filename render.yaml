@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: pc-file-bridge
+    runtime: python
+    buildCommand: python --version
+    startCommand: python server.py --port $PORT
+    plan: free

@@ -1,0 +1,6 @@
+received/*
+!received/.gitkeep
+__pycache__/
+*.pyc
+.venv/
+.env
